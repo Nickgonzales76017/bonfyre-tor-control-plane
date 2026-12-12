@@ -10,7 +10,7 @@ on:
 # network, so this job runs on an Apple-silicon runner with network access.
 jobs:
   test:
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
