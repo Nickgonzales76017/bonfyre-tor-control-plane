@@ -12,7 +12,9 @@ make
 ./tests/smoke.sh ./bonfyre-tor
 ```
 
-Verified standalone on macOS (arm64) as of December 2026. CI wiring in progress.
+CI runs on every push (see badge above).
+
+CI runs the full smoke test on a macOS runner, including a real Tor bootstrap over the live network. The vendored `tor` binary is arm64 macOS only; a Linux path needs a source build of Tor.
 
 ## Third-party code
 
