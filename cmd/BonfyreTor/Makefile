@@ -7,8 +7,7 @@ ROOT := ../..
 TARGET := bonfyre-tor
 .PHONY: all test clean
 all: $(TARGET)
-generated/typed_queries.h: queries/fragment_tor.cue
-	bun ../../scripts/compile-store-queries.mjs --write --owner=cmd/BonfyreTor
+# generated/*.h are committed; queries/fragment_tor.cue is their source.
 $(TARGET): src/main.c generated/typed_queries.h generated/store_schema.h
 	$(CC) $(CFLAGS) $(SODIUM_CFLAGS) -o $@ src/main.c -lsqlite3 $(SODIUM_LIBS)
 test: $(TARGET)

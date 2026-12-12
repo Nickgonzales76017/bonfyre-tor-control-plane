@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The vendored tor binary is an arm64 macOS build linked against Homebrew
+# libraries, and the smoke test bootstraps a real circuit on the live Tor
+# network, so this job runs on an Apple-silicon runner with network access.
+jobs:
+  test:
+    runs-on: macos-14
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: brew install libsodium libevent openssl@3 zstd pkg-config
+
+      - name: Build
+        working-directory: cmd/BonfyreTor
+        run: make clean && make
+
+      - name: Smoke test (real Tor bootstrap)
+        working-directory: cmd/BonfyreTor
+        run: ./tests/smoke.sh ./bonfyre-tor
