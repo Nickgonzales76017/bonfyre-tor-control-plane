@@ -1,21 +1,22 @@
 # Bonfyre Tor Control Plane
 
-Standalone Tor control-plane slice with smoke-tested lifecycle commands and vendored Tor runtime assets.
+Tor orchestration control plane for daemon lifecycle, ephemeral onion services, per-client x25519 authorization, circuit renewal, and exit-country constrained fetches.
 
-## License
+## Build and test
 
-This repository is licensed under the MIT License. See [LICENSE](LICENSE).
+```bash
+cd cmd/BonfyreTor
+make
+./tests/smoke.sh ./bonfyre-tor
+```
+
+Verified standalone on macOS (arm64) as of December 2026. CI wiring in progress.
+
+## Third-party code
+
+- Vendored tor runtime (`vendor/tor-20261209`) remains under its original LGPL-3.0 licensing.
+- Project-authored code in this repository is MIT-licensed (see LICENSE).
 
 ## Provenance
 
-Extracted from the Bonfyre codebase as a standalone public slice for grant review.
-
-## Contents
-
-Source tree root: `cmd/BonfyreTor`
-
-## Quick Validation
-
-```bash
-make -C cmd/BonfyreTor test
-```
+Maintained as a standalone project and extracted from a larger personal codebase so it can be built, tested, and reused independently.
